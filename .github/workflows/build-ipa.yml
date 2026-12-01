@@ -14,6 +14,7 @@ jobs:
       PROFILE_UUID: ${{ secrets.PROFILE_UUID }}
       METHOD: ${{ secrets.METHOD }}
       CERT_PASSWORD: ${{ secrets.CERT_PASSWORD }}
+      CERT_IDENTITY: ${{ secrets.CERT_IDENTITY }}
 
     steps:
       - uses: actions/checkout@v4
@@ -67,7 +68,7 @@ jobs:
             DEVELOPMENT_TEAM="$TEAM_ID" \
             PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
             CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY="Apple Distribution" \
+            CODE_SIGN_IDENTITY="${CERT_IDENTITY:-Apple Distribution}" \
             PROVISIONING_PROFILE_SPECIFIER="$PROFILE_UUID" \
             archive
 

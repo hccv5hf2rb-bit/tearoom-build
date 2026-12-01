@@ -3,6 +3,6 @@ on:
   workflow_dispatch:
 jobs:
   macping:
-    runs-on: macos-14
+    runs-on: macos-13
     steps:
       - run: xcodebuild -version

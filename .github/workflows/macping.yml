@@ -1,0 +1,8 @@
+name: macping
+on:
+  workflow_dispatch:
+jobs:
+  macping:
+    runs-on: macos-14
+    steps:
+      - run: xcodebuild -version
